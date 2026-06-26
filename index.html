@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Portfólio Pessoal — Márcio Franquio Da Conceição Santos
+  Fundamentos da Programação Web — Atividade Prática
+  Single Page Website com navegação por âncoras
+  HTML5 + CSS3 + JavaScript (sem frameworks)
+  ============================================================
+-->
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Garante boa exibição em celulares e tablets (site responsivo) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de Márcio Franquio — Designer Gráfico e estudante de Engenharia de Software." />
+  <title>Márcio Franquio — Portfólio</title>
+
+  <!-- Fontes do Google (apenas tipografia, não é framework) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+  <!-- Folha de estilos própria -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Barra fina no topo que mostra o progresso de rolagem da página (JavaScript) -->
+  <div class="progresso" id="progresso" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <!-- Menu fixo visível em todas as seções, com 4 links de navegação -->
+  <header class="cabecalho" id="topo">
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#topo" class="marca" aria-label="MF Design — início">
+        <img src="imagens/logo-mf.png" alt="MF Design" class="marca-logo" />
+      </a>
+
+      <!-- Lista de links do menu -->
+      <ul class="nav-lista" id="navLista">
+        <li><a href="#sobre" class="nav-link">Sobre mim</a></li>
+        <li><a href="#formacao" class="nav-link">Formação</a></li>
+        <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
+        <li><a href="#contato" class="nav-link">Contato</a></li>
+      </ul>
+
+      <div class="nav-acoes">
+        <!-- Botão para alternar tema claro/escuro (controlado por JavaScript) -->
+        <button class="botao-tema" id="botaoTema" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="icone-tema" id="iconeTema">☾</span>
+        </button>
+
+        <!-- Botão "hambúrguer" que abre/fecha o menu no celular (JavaScript) -->
+        <button class="botao-menu" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== SEÇÃO HERO / ABERTURA ===================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-texto">
+          <p class="status"><span class="status-ponto"></span> Disponível para projetos</p>
+          <p class="eyebrow">Portfólio · Currículo Online</p>
+          <h1 class="hero-titulo">
+            Márcio<br />
+            <span class="contorno">Franquio</span>
+          </h1>
+          <p class="hero-papel">Designer Gráfico · MF Design &nbsp;•&nbsp; Estudante de Engenharia de Software</p>
+          <p class="hero-frase">
+            Curiosidade e criatividade são minhas marcas registradas. Tem algum
+            desafio? Mesmo que eu não saiba ainda, buscarei uma resposta — e a
+            encontrarei a todo custo.
+          </p>
+          <div class="hero-botoes">
+            <a href="#portfolio" class="botao botao-primario">Ver portfólio</a>
+            <a href="#contato" class="botao botao-secundario">Entrar em contato</a>
+          </div>
+        </div>
+
+        <!-- Marcação decorativa lateral -->
+        <aside class="hero-lado" aria-hidden="true">
+          <span class="hero-ano">2026</span>
+          <span class="hero-vertical">PORTFÓLIO PESSOAL</span>
+        </aside>
+      </div>
+
+      <!-- Faixa em movimento (marquee) puramente decorativa -->
+      <div class="faixa" aria-hidden="true">
+        <div class="faixa-trilho">
+          <span>DESIGN GRÁFICO ✦ ENGENHARIA DE SOFTWARE ✦ CRIATIVIDADE ✦ CURIOSIDADE ✦&nbsp;</span>
+          <span>DESIGN GRÁFICO ✦ ENGENHARIA DE SOFTWARE ✦ CRIATIVIDADE ✦ CURIOSIDADE ✦&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO: SOBRE MIM ===================== -->
+    <section class="secao" id="sobre">
+      <div class="container">
+        <div class="secao-cabecalho">
+          <span class="secao-num">01</span>
+          <h2 class="secao-titulo">Sobre mim</h2>
+        </div>
+
+        <div class="sobre-grid">
+          <!-- Foto pessoal -->
+          <figure class="sobre-foto">
+            <img src="imagens/marcio.jpg" alt="Foto de Márcio Franquio em meio à natureza" />
+            <figcaption>Márcio Franquio</figcaption>
+          </figure>
+
+          <div class="sobre-conteudo">
+            <p class="texto-grande">
+              Sou <strong>Márcio</strong>, nascido em <strong>Matões (MA)</strong> e
+              hoje vivendo em <strong>Joaçaba (SC)</strong>. Há mais de 8 anos
+              transformo ideias em imagem com CorelDRAW e Photoshop à frente do
+              meu estúdio, o <strong>MF Design</strong> — e agora curso
+              <strong>Engenharia de Software</strong> na UNINTER.
+            </p>
+            <p class="texto-corpo">
+              Trabalho como Auxiliar de Controle de Estoque na Aurora Alimentos,
+              onde aprendi na prática o valor da organização e dos processos.
+              Curiosidade e criatividade são minhas marcas registradas: encaro
+              cada desafio como um convite e persigo a resposta a todo custo.
+            </p>
+
+            <!-- Fatos rápidos sobre mim -->
+            <ul class="facts">
+              <li><span class="fact-label">Localização</span><span class="fact-valor">Joaçaba, SC</span></li>
+              <li><span class="fact-label">Experiência</span><span class="fact-valor">8+ anos em design</span></li>
+              <li><span class="fact-label">Estudando</span><span class="fact-valor">Eng. de Software · UNINTER</span></li>
+              <li><span class="fact-label">Ferramentas</span><span class="fact-valor">CorelDRAW &amp; Photoshop</span></li>
+            </ul>
+
+            <!-- Hobbies e interesses -->
+            <h3 class="mini-titulo">Hobbies &amp; interesses</h3>
+            <ul class="tags">
+              <li>Design &amp; ilustração</li>
+              <li>Games (PC)</li>
+              <li>Anime</li>
+              <li>Fogaréu Junino</li>
+              <li>Programação</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO: FORMAÇÃO ===================== -->
+    <section class="secao secao-alt" id="formacao">
+      <div class="container">
+        <div class="secao-cabecalho">
+          <span class="secao-num">02</span>
+          <h2 class="secao-titulo">Formação</h2>
+        </div>
+
+        <div class="formacao-grid">
+          <!-- Coluna: Trajetória -->
+          <div class="formacao-col">
+            <h3 class="mini-titulo">Trajetória</h3>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="timeline-status em-andamento">Em andamento</span>
+                <h4>Bacharelado em Engenharia de Software</h4>
+                <p>UNINTER — análise e modelagem de sistemas, programação web, banco de dados e desenvolvimento de aplicações.</p>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-status concluido">Desde 2023</span>
+                <h4>Designer Gráfico — MF Design (autônomo)</h4>
+                <p>Identidade visual, camisas e materiais gráficos para clientes. Destaque: coleção do Fogaréu Junino com mais de 2.000 unidades vendidas.</p>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-status concluido">Atual</span>
+                <h4>Aux. de Controle de Estoque — Aurora Alimentos</h4>
+                <p>Gestão de inventário e processos logísticos. Promovido de Operador de Produção nos primeiros seis meses.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Coluna: Idiomas e competências -->
+          <div class="formacao-col">
+            <h3 class="mini-titulo">Idiomas</h3>
+            <ul class="idiomas">
+              <li>
+                <div class="idioma-topo">
+                  <span class="idioma-nome">Português</span>
+                  <span class="idioma-nivel">Nativo</span>
+                </div>
+                <div class="barra"><span style="width:100%"></span></div>
+              </li>
+            </ul>
+
+            <h3 class="mini-titulo" style="margin-top:2.5rem">Competências</h3>
+            <ul class="tags">
+              <li>CorelDRAW</li>
+              <li>Photoshop</li>
+              <li>Identidade visual</li>
+              <li>Tipografia</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Git &amp; GitHub</li>
+              <li>Logística &amp; estoque</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO: PORTFÓLIO ===================== -->
+    <section class="secao" id="portfolio">
+      <div class="container">
+        <div class="secao-cabecalho">
+          <span class="secao-num">03</span>
+          <h2 class="secao-titulo">Portfólio</h2>
+        </div>
+
+        <p class="secao-intro">
+          Uma seleção dos meus trabalhos como designer e desenvolvedor. Clique
+          em uma arte para vê-la ampliada.
+        </p>
+
+        <!-- GALERIA DE PROJETOS
+             Cada card já tem o título, a descrição e o nome do arquivo da imagem.
+             Para inserir a arte real: dentro de <div class="projeto-moldura"> troque
+             o <span> pela imagem, ex.:
+             <img src="imagens/fogareu.jpg" alt="Coleção Fogaréu Junino">
+             O clique para ampliar (lightbox) funciona automaticamente. -->
+        <div class="portfolio-grid">
+          <article class="projeto">
+            <div class="projeto-mid">
+              <div class="projeto-moldura">
+                <img src="imagens/arte-devocao.jpg" alt="Camisa Devoção: A Mãe de Todos Nós — Fogaréu Junino" />
+              </div>
+              <div class="projeto-info">
+                <span class="projeto-tag">Camisa</span>
+                <h4>Devoção: A Mãe de Todos Nós</h4>
+                <p>Camisa oficial da Quadrilha Fogaréu Junino (10 anos), com arte completa de frente e verso.</p>
+                <a class="projeto-link" href="https://instagram.com/__mf_design" target="_blank" rel="noopener">Ver no Instagram →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto">
+            <div class="projeto-mid">
+              <div class="projeto-moldura">
+                <img src="imagens/arte-amigos.jpg" alt="Camisa Quadrilha dos Amigos 2026" />
+              </div>
+              <div class="projeto-info">
+                <span class="projeto-tag">Camisa</span>
+                <h4>Quadrilha dos Amigos 2026</h4>
+                <p>Camisa temática junina com cenário ilustrado, nuvens e identidade do grupo.</p>
+                <a class="projeto-link" href="https://instagram.com/__mf_design" target="_blank" rel="noopener">Ver no Instagram →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto">
+            <div class="projeto-mid">
+              <div class="projeto-moldura">
+                <img src="imagens/arte-aylla.jpg" alt="Camisa Aylla Victoria — Rainha da Diversidade" />
+              </div>
+              <div class="projeto-info">
+                <span class="projeto-tag">Camisa</span>
+                <h4>Aylla Victoria — Rainha da Diversidade</h4>
+                <p>Camisa homenagem com tema girassóis, tipografia dourada e tratamento de imagem.</p>
+                <a class="projeto-link" href="https://instagram.com/__mf_design" target="_blank" rel="noopener">Ver no Instagram →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto">
+            <div class="projeto-mid">
+              <div class="projeto-moldura">
+                <img src="imagens/arte-elizabeth.jpg" alt="Pôster Elizabeth Queiroz — Rainha G" />
+              </div>
+              <div class="projeto-info">
+                <span class="projeto-tag projeto-tag-dev">Pôster</span>
+                <h4>Elizabeth Queiroz — Rainha G</h4>
+                <p>Pôster comemorativo com composição de imagem, brilhos e lettering dourado.</p>
+                <a class="projeto-link" href="https://instagram.com/__mf_design" target="_blank" rel="noopener">Ver no Instagram →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto">
+            <div class="projeto-mid">
+              <div class="projeto-moldura">
+                <img src="imagens/arte-corisco.jpg" alt="Arte Corisco, O Diabo Loiro — Fogaréu Junino" />
+              </div>
+              <div class="projeto-info">
+                <span class="projeto-tag projeto-tag-dev">Social Media</span>
+                <h4>Corisco, O Diabo Loiro</h4>
+                <p>Card para redes sociais da Quadrilha Fogaréu Junino, com tratamento monocromático.</p>
+                <a class="projeto-link" href="https://instagram.com/__mf_design" target="_blank" rel="noopener">Ver no Instagram →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto">
+            <div class="projeto-mid">
+              <div class="projeto-moldura">
+                <img src="imagens/arte-matoes-fest.jpg" alt="Pôster Matões Fest 2025" />
+              </div>
+              <div class="projeto-info">
+                <span class="projeto-tag projeto-tag-dev">Pôster</span>
+                <h4>Matões Fest 2025</h4>
+                <p>Pôster de divulgação do festival, com grade de atrações e identidade do evento.</p>
+                <a class="projeto-link" href="https://instagram.com/__mf_design" target="_blank" rel="noopener">Ver no Instagram →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Reúno também meus estudos e códigos no GitHub -->
+        <div class="portfolio-cta">
+          <p>Veja também meus estudos e códigos no GitHub:</p>
+          <a class="botao botao-primario" href="https://github.com/marciofranquio" target="_blank" rel="noopener">
+            github.com/marciofranquio ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO: CONTATO ===================== -->
+    <section class="secao secao-alt" id="contato">
+      <div class="container contato-grid">
+        <div class="contato-intro">
+          <div class="secao-cabecalho">
+            <span class="secao-num">04</span>
+            <h2 class="secao-titulo">Contato</h2>
+          </div>
+          <p class="secao-intro">
+            Aberto a oportunidades em <strong>design, desenvolvimento e logística</strong>
+            — freelance, remoto ou CLT. Manda uma mensagem que eu respondo.
+          </p>
+
+          <ul class="contato-links">
+            <li>
+              <span class="contato-label">Instagram · MF Design</span>
+              <a href="https://instagram.com/__mf_design" target="_blank" rel="noopener">@__mf_design ↗</a>
+            </li>
+            <li>
+              <span class="contato-label">WhatsApp</span>
+              <a href="https://wa.me/5549989021742" target="_blank" rel="noopener">(49) 9 8902-1742 ↗</a>
+            </li>
+            <li>
+              <span class="contato-label">GitHub</span>
+              <a href="https://github.com/marciofranquio" target="_blank" rel="noopener">github.com/marciofranquio ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Formulário com validação obrigatória em JavaScript -->
+        <form class="formulario" id="formContato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" />
+            <small class="erro" id="erroNome"></small>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" />
+            <small class="erro" id="erroEmail"></small>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..."></textarea>
+            <small class="erro" id="erroMensagem"></small>
+          </div>
+
+          <button type="submit" class="botao botao-primario botao-bloco">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <span>© 2026 Márcio Franquio Da Conceição Santos · MF Design</span>
+      <a href="#topo" class="rodape-topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DE CONFIRMAÇÃO ===================== -->
+  <!-- Caixa exibida pelo JavaScript após o envio do formulário -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" hidden>
+    <div class="modal-caixa">
+      <div class="modal-check">✓</div>
+      <h3 id="modalTitulo">Mensagem a caminho!</h3>
+      <p>Abri o WhatsApp com sua mensagem pronta — é só tocar em enviar que eu respondo logo.</p>
+      <button class="botao botao-primario" id="modalFechar">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ===================== LIGHTBOX (visualizar arte ampliada) ===================== -->
+  <!-- Aberto pelo JavaScript ao clicar em uma imagem da galeria -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <button class="lightbox-fechar" id="lightboxFechar" aria-label="Fechar">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" alt="" />
+    <p class="lightbox-legenda" id="lightboxLegenda"></p>
+  </div>
+
+  <!-- Arquivo de JavaScript próprio -->
+  <script src="js/script.js"></script>
+</body>
+</html>
